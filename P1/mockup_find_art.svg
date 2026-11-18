@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;display=swap');
+      text { font-family: 'Architects Daughter', 'Comic Sans MS', sans-serif; fill: #222; }
+      .box { fill: #FFFFFF; stroke: #333; stroke-width: 2.5; }
+      .img { fill: #E5E5E5; stroke: #555; stroke-width: 2; }
+      .x { stroke: #AAAAAA; stroke-width: 1.5; }
+      .note { fill: #FFF3A6; stroke: #C9B200; stroke-width: 1.5; }
+      .notetext { font-size: 17px; }
+      .small { font-size: 15px; fill: #444; }
+      .land { fill: #F0F0F0; stroke: #555; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#FAFAFA"/>
+
+  <!-- Browser frame -->
+  <rect class="box" x="30" y="30" width="1180" height="720" rx="10"/>
+  <line x1="30" y1="70" x2="1210" y2="70" stroke="#333" stroke-width="2"/>
+  <circle cx="55" cy="50" r="7" fill="#DDD" stroke="#555"/><circle cx="78" cy="50" r="7" fill="#DDD" stroke="#555"/><circle cx="101" cy="50" r="7" fill="#DDD" stroke="#555"/>
+  <text x="130" y="57" class="small">localhost:5000/?place=Jakarta</text>
+
+  <!-- Header -->
+  <text x="60" y="115" font-size="30">Art on the Map</text>
+  <circle cx="300" cy="105" r="8" fill="#9D9D9D"/>
+  <text x="316" y="112" class="small">Loading…</text>
+
+  <!-- Left: results -->
+  <text x="60" y="165" font-size="24">Artwork depicting places near <tspan text-decoration="underline">Jakarta</tspan></text>
+  <text x="60" y="198" font-size="19">Sorted by <tspan text-decoration="underline">distance ▾</tspan> · 96 results within <tspan text-decoration="underline">2000 km</tspan></text>
+
+  <!-- Card 1 -->
+  <rect class="img" x="60" y="220" width="210" height="150"/>
+  <line class="x" x1="60" y1="220" x2="270" y2="370"/><line class="x" x1="270" y1="220" x2="60" y2="370"/>
+  <text x="60" y="395" font-size="16">Legislative Assembly, Jakarta…</text>
+  <text x="60" y="417" class="small">Henri Cartier-Bresson, 1950</text>
+  <text x="60" y="439" class="small">Depicts: Jakarta · 0 km</text>
+
+  <!-- Card 2 -->
+  <rect class="img" x="300" y="220" width="210" height="150"/>
+  <line class="x" x1="300" y1="220" x2="510" y2="370"/><line class="x" x1="510" y1="220" x2="300" y2="370"/>
+  <text x="300" y="395" font-size="16">Batavia</text>
+  <text x="300" y="417" class="small">Johan Barthold Jongkind, 1868</text>
+  <text x="300" y="439" class="small">Depicts: Batavia? · 0 km</text>
+
+  <!-- Card 3 -->
+  <rect class="img" x="540" y="220" width="210" height="150"/>
+  <line class="x" x1="540" y1="220" x2="750" y2="370"/><line class="x" x1="750" y1="220" x2="540" y2="370"/>
+  <text x="540" y="395" font-size="16">Mt. Semeru, Jadka-kura, Java</text>
+  <text x="540" y="417" class="small">Ivan Albright, 1969</text>
+  <text x="540" y="439" class="small">Depicts: East Java · ~700 km</text>
+
+  <!-- Row 2: still loading -->
+  <rect class="img" x="60" y="470" width="210" height="150"/>
+  <rect class="img" x="300" y="470" width="210" height="150"/>
+  <rect class="img" x="540" y="470" width="210" height="150"/>
+  <text x="60" y="645" class="small">more as places are found…</text>
+  <text x="60" y="720" class="small">↓ scroll for more</text>
+
+  <!-- Right: map -->
+  <line x1="780" y1="70" x2="780" y2="750" stroke="#333" stroke-width="2"/>
+  <rect class="box" x="805" y="90" width="380" height="44" rx="22"/>
+  <text x="825" y="120" font-size="20">Jakarta</text>
+  <text x="1150" y="121" font-size="20">⌕</text>
+
+  <!-- Islands -->
+  <path class="land" d="M 830 470 C 900 440, 1000 470, 1080 520 C 1130 550, 1190 560, 1210 560 L 1210 620 C 1150 625, 1080 600, 1000 575 C 930 552, 860 530, 830 500 Z"/>
+  <path class="land" d="M 1010 160 C 1060 170, 1120 200, 1150 260 C 1170 310, 1210 320, 1210 320 L 1210 420 C 1160 410, 1080 400, 1050 340 C 1030 290, 1000 230, 1010 160 Z"/>
+  <text x="1080" y="300" class="small">Borneo</text>
+  <text x="1040" y="600" class="small">Java</text>
+
+  <!-- Pins / thumbnails -->
+  <rect class="img" x="880" y="455" width="44" height="34"/>
+  <path d="M 902 452 L 892 430 A 12 12 0 1 1 912 430 Z" fill="#555"/><circle cx="902" cy="424" r="4" fill="#FFF"/>
+  <text x="822" y="430" class="small">Jakarta</text>
+  <rect class="img" x="1120" y="560" width="44" height="34"/>
+  <text x="1110" y="615" class="small">Semeru</text>
+
+  <!-- Search this area -->
+  <rect x="890" y="680" width="210" height="40" rx="20" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+  <text x="915" y="706" font-size="18">Search this area</text>
+  <text x="808" y="740" class="small">+ / − zoom</text>
+
+  <!-- State notes -->
+  <rect class="note" x="1240" y="40" width="330" height="190" rx="6"/>
+  <text x="1258" y="72" font-size="20">LOADING</text>
+  <text x="1258" y="102" class="notetext">Cards appear as each place is</text>
+  <text x="1258" y="126" class="notetext">looked up. Dot pulses next to</text>
+  <text x="1258" y="150" class="notetext">the title, then says “Done”.</text>
+  <text x="1258" y="174" class="notetext">Screen readers hear “Done</text>
+  <text x="1258" y="198" class="notetext">loading, 96 results.”</text>
+
+  <rect class="note" x="1240" y="250" width="330" height="190" rx="6"/>
+  <text x="1258" y="282" font-size="20">EMPTY</text>
+  <text x="1258" y="312" class="notetext">“No results within 2000 km</text>
+  <text x="1258" y="336" class="notetext">of Tuvalu.”</text>
+  <text x="1258" y="366" class="notetext">[Zoom out to the nearest result]</text>
+  <text x="1258" y="396" class="notetext">Map stays on Tuvalu; gallery</text>
+  <text x="1258" y="420" class="notetext">shows only the message.</text>
+
+  <rect class="note" x="1240" y="460" width="330" height="190" rx="6"/>
+  <text x="1258" y="492" font-size="20">ERROR</text>
+  <text x="1258" y="522" class="notetext">“Can’t reach the museum right</text>
+  <text x="1258" y="546" class="notetext">now. Try again in a few minutes.”</text>
+  <text x="1258" y="576" class="notetext">If only the place lookup is down:</text>
+  <text x="1258" y="600" class="notetext">show a plain list, no map.</text>
+
+  <rect class="note" x="1240" y="670" width="330" height="80" rx="6"/>
+  <text x="1258" y="700" class="notetext">To check: “Batavia” also finds</text>
+  <text x="1258" y="724" class="notetext">Batavia, Illinois. Filter it out?</text>
+
+  <!-- Caption -->
+  <text x="30" y="800" font-size="22">Action 1: Find art about a place · Lo-fi mockup (wireframe)</text>
+  <text x="30" y="832" class="small">Real titles from the Art Institute API (searches for “Jakarta”, “Batavia”, “Java”, Nov 16). Distances are rough. Gray boxes = artwork images.</text>
+</svg>
