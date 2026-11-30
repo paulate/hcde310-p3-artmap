@@ -1,0 +1,111 @@
+/* style.css: how the page looks. The HTML didn't change; only this file did. */
+
+/* 1. The whole page: a readable font and some breathing room */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  color: #222;
+  background: #faf8f5;
+}
+header, footer {
+  padding: 1rem 2rem;
+}
+h1 {
+  margin: 0 0 0.25rem;
+}
+
+/* 2. Two columns, like the sketch: results on the left, search + map on the right.
+      The search comes first in the HTML, but grid-template-areas puts it on the right. */
+main {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-areas: "results map";
+  gap: 2rem;
+  padding: 0 2rem;
+}
+main > section { grid-area: results; }
+main > aside   { grid-area: map; }
+
+/* The map column stays on screen while you scroll the results */
+aside {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+}
+#map {
+  height: 80vh;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* 3. The search bar: a rounded box, like the sketch */
+form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+input {
+  flex: 1;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #222;
+  border-radius: 999px;
+}
+button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+/* 4. The results: a grid of cards instead of a numbered list */
+ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+li {
+  background: white;
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+li img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;      /* crop to fill the box, so every card lines up */
+  border-radius: 4px;
+}
+li h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+li p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+li h3 a {
+  color: inherit;
+}
+
+/* The card whose pin was clicked (map.js adds this class) */
+li.selected {
+  outline: 3px solid #d9480f;
+}
+
+/* 5. Small screens: one column, map on top */
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "map" "results";
+  }
+  aside { position: static; }
+  #map  { height: 50vh; }
+}

@@ -1,0 +1,32 @@
+{
+  "jakarta": {
+    "name": "Special Capital Region of Jakarta",
+    "country": "Indonesia",
+    "kind": "city"
+  },
+  "netherlands": {
+    "name": "Netherlands",
+    "country": "Netherlands",
+    "kind": "country"
+  },
+  "amsterdam": {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "kind": "city"
+  },
+  "cape town": {
+    "name": "Cape Town",
+    "country": "South Africa",
+    "kind": "city"
+  },
+  "venice": {
+    "name": "Venice",
+    "country": "Italy",
+    "kind": "city"
+  },
+  "Boston": {
+    "name": "Boston",
+    "country": "United States",
+    "kind": "city"
+  }
+}

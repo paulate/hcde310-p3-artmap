@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Step 1: plain HTML. No CSS, no JavaScript. Every part of the sketch is here, in reading order. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Art near Jakarta</title>
+</head>
+<body>
+  <header>
+    <h1>Artwork connected to places near Jakarta</h1>
+    <p>Sorted by distance. 9 results within 2000 km.</p>
+  </header>
+
+  <main>
+    <!-- The search comes first in the HTML, so it's the first thing a screen reader reaches.
+         In step 2, CSS moves it to the right, like the sketch. -->
+    <aside>
+      <form>
+        <label for="place">A place</label>
+        <input id="place" name="place" value="Jakarta">
+        <button>Search</button>
+      </form>
+      <!-- No map yet: each artwork has a "see on map" link instead. -->
+    </aside>
+
+    <section>
+      <h2>Results</h2>
+      <!-- referrerpolicy="no-referrer" on each image: artic.edu blocks images requested from localhost pages.
+           Only on the images: OpenStreetMap's map tiles need the referrer. -->
+      <ol>
+        <li>
+          <a href="https://www.artic.edu/artworks/189358"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/5c913972-05d7-fd98-f90d-1000d76f5abc/full/843,/0/default.jpg" alt="Black-and-white photograph" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/189358">Legislative Assembly, Jakarta; Prawoto Mangkusasmito Gesturing</a></h3>
+          <p>Henri Cartier-Bresson, 1950</p>
+          <p>Place: Jakarta. 0 km away. <a href="https://www.openstreetmap.org/?mlat=-6.1754&amp;mlon=106.8272#map=6/-6.1754/106.8272">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/189354"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/9d5a3ffa-6e5e-43f2-754e-e276b933dba7/full/843,/0/default.jpg" alt="Black-and-white photograph" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/189354">Mohammed Hatta Leaves for Transfer Ceremonies in the Hague, Airport Scene, Jakarta</a></h3>
+          <p>Henri Cartier-Bresson, 1950</p>
+          <p>Place: Jakarta. 0 km away. <a href="https://www.openstreetmap.org/?mlat=-6.1754&amp;mlon=106.8272#map=6/-6.1754/106.8272">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/45974"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/41c084c7-3cfe-5a6d-7967-b08ac9960383/full/843,/0/default.jpg" alt="Etching" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/45974">Batavia</a></h3>
+          <p>Johan Barthold Jongkind, 1868</p>
+          <p>Place: Batavia (Jakarta's old name). 0 km away. <a href="https://www.openstreetmap.org/?mlat=-6.1754&amp;mlon=106.8272#map=6/-6.1754/106.8272">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/130669"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/59ec102c-3c49-db9a-a02a-bf253bb57a48/full/843,/0/default.jpg" alt="Stone sculpture" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/130669">Simian Mother and Child</a></h3>
+          <p>Unknown artist, 13th century</p>
+          <p>Place: Java. 333 km away. <a href="https://www.openstreetmap.org/?mlat=-7.328&amp;mlon=109.6139#map=6/-7.328/109.6139">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/146556"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/d7a33a29-6ffd-a7a5-261b-52eae41d8c81/full/843,/0/default.jpg" alt="Stone sculpture" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/146556">God Ganesha, Remover of Obstacles</a></h3>
+          <p>Unknown artist, 9th/10th century</p>
+          <p>Place: Central Java. 373 km away. <a href="https://www.openstreetmap.org/?mlat=-7.3032&amp;mlon=110.0044#map=6/-7.3032/110.0044">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/180375"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/ff493a7f-b724-1bea-9513-a5e598007c97/full/843,/0/default.jpg" alt="Batik cloth" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/180375">Skirt Cloth (Kain panjang)</a></h3>
+          <p>Unknown artist, second half of the 20th century</p>
+          <p>Place: Surakarta. 468 km away. <a href="https://www.openstreetmap.org/?mlat=-7.5692&amp;mlon=110.8284#map=6/-7.5692/110.8284">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/180301"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/ec02b5b6-b46c-4bc9-88fe-aacb94937b1a/full/843,/0/default.jpg" alt="Woven cloth" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/180301">Shoulder or Skirt Cloth (kain bidak)</a></h3>
+          <p>Unknown artist, around 1900</p>
+          <p>Place: Sumatra. 885 km away. <a href="https://www.openstreetmap.org/?mlat=-0.1433&amp;mlon=101.6241#map=6/-0.1433/101.6241">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/192235"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/ccac8c36-3dc6-0094-289a-de48a8c47eb5/full/843,/0/default.jpg" alt="Painting on cloth" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/192235">Battle of Gods, Demons, and Monkeys (Scene from the Ramayana in Wayang style)</a></h3>
+          <p>Unknown artist, 20th century</p>
+          <p>Place: Bali. 951 km away. <a href="https://www.openstreetmap.org/?mlat=-8.2271&amp;mlon=115.1919#map=6/-8.2271/115.1919">See on map</a></p>
+        </li>
+        <li>
+          <a href="https://www.artic.edu/artworks/58484"><img referrerpolicy="no-referrer" src="https://www.artic.edu/iiif/2/b20d9de8-9af5-87f3-d095-e157ed583265/full/843,/0/default.jpg" alt="Woven blanket" width="200"></a>
+          <h3><a href="https://www.artic.edu/artworks/58484">Ikat-dyed Blanket</a></h3>
+          <p>Iban, 1875/1900</p>
+          <p>Place: Malaysia. 1298 km away. <a href="https://www.openstreetmap.org/?mlat=4.5694&amp;mlon=102.2657#map=6/4.5694/102.2657">See on map</a></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Artworks and images: Art Institute of Chicago.</p>
+  </footer>
+</body>
+</html>

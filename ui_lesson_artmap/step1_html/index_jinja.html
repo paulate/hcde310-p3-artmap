@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Step 1 as a Jinja template: the same page as index.html, but the parts that change come from Flask.
+     (A sketch for reading, not wired to an app.)
+
+     Flask would call it like this:
+       render_template("index.html", place="Jakarta", radius_km=2000, artworks=artworks)
+
+     where each artwork is a dict like:
+       {"title": "Batavia", "artist": "Johan Barthold Jongkind", "date": "1868",
+        "place": "Batavia", "distance_km": 0, "lat": -6.1754, "lon": 106.8272,
+        "image": "https://www.artic.edu/iiif/2/.../full/843,/0/default.jpg",
+        "alt": "Etching", "link": "https://www.artic.edu/artworks/45974"}
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Art near {{ place }}</title>
+</head>
+<body>
+  <header>
+    <h1>Artwork connected to places near {{ place }}</h1>
+    <p>Sorted by distance. {{ artworks | length }} results within {{ radius_km }} km.</p>
+  </header>
+
+  <main>
+    <aside>
+      <form action="/search">
+        <label for="place">A place</label>
+        <input id="place" name="place" value="{{ place }}">
+        <button>Search</button>
+      </form>
+    </aside>
+
+    <section>
+      <h2>Results</h2>
+      {% if artworks %}
+        <!-- referrerpolicy="no-referrer" on each image: artic.edu blocks images requested from localhost pages.
+             Only on the images: OpenStreetMap's map tiles need the referrer. -->
+        <ol>
+          <!-- The nine <li> blocks in index.html all come from this one loop -->
+          {% for art in artworks %}
+            <li>
+              {% if art.image %}
+                <a href="{{ art.link }}"><img referrerpolicy="no-referrer" src="{{ art.image }}" alt="{{ art.alt }}" width="200"></a>
+              {% endif %}
+              <h3><a href="{{ art.link }}">{{ art.title }}</a></h3>
+              <p>{{ art.artist }}, {{ art.date }}</p>
+              <p>Place: {{ art.place }}. {{ art.distance_km }} km away.
+                <a href="https://www.openstreetmap.org/?mlat={{ art.lat }}&amp;mlon={{ art.lon }}#map=6/{{ art.lat }}/{{ art.lon }}">See on map</a></p>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <!-- Empty state from the P1 sketch -->
+        <p>No results within {{ radius_km }} km of {{ place }}.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <p>Artworks and images: Art Institute of Chicago.</p>
+  </footer>
+</body>
+</html>
