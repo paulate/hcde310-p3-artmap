@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- The lesson page: the saved artworks, as cards, with a map of where they were made. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My lesson: Art From a Place</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header>
+    <h1>My lesson</h1>
+    <p>{{ artworks|length }} artworks saved.</p>
+    <nav><a href="/">Find more art</a></nav>
+  </header>
+
+  {% set pinned = artworks | selectattr("lat") | list %}
+  <main>
+    <aside>
+      {% if pinned %}
+        <!-- No data-lat here: with no searched place, map.js zooms to fit all the pins -->
+        <div id="map"></div>
+      {% endif %}
+    </aside>
+
+    <section>
+      {% if not artworks %}
+        <p class="empty">Nothing saved yet. Search for a place and click "Save to my lesson."</p>
+      {% else %}
+        <ol>
+        {% for art in artworks %}
+          <li{% if art.lat %} data-lat="{{ art.lat }}" data-lon="{{ art.lon }}"{% endif %}>
+            {% if art.image %}<a href="{{ art.link }}"><img referrerpolicy="no-referrer" src="{{ art.image }}" alt="{{ art.title }}" width="200"></a>{% endif %}
+            <h3><a href="{{ art.link }}">{{ art.title }}</a></h3>
+            <p>{{ art.artist }}{% if art.date %}, {{ art.date }}{% endif %}</p>
+            <p>Made in {{ art.made_in }}.</p>
+            <form action="/remove" method="post">
+              <input type="hidden" name="link" value="{{ art.link }}">
+              <button class="small secondary">Remove</button>
+            </form>
+          </li>
+        {% endfor %}
+        </ol>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <p>Artworks and images: Art Institute of Chicago. Places: OpenStreetMap (Nominatim).</p>
+  </footer>
+  {% if pinned %}<script src="{{ url_for('static', filename='map.js') }}"></script>{% endif %}
+</body>
+</html>

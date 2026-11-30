@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- The search page. The look comes from static/style.css (the styled version from the UI lesson),
+     the map from static/map.js. Without CSS or JS, this page still works: a list, a form, links. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% if place %}Art from {{ place }}{% else %}Art From a Place{% endif %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Art From a Place</h1>
+    <p>Find artworks from the Art Institute of Chicago connected to a place, and save them for your lesson.</p>
+    <nav><a href="/lesson">Your lesson ({{ lesson_count }} saved)</a></nav>
+  </header>
+
+  <main>
+    <!-- The search comes first in the HTML, so it's the first thing a screen reader reaches. CSS moves it to the right. -->
+    <aside>
+      <form action="/search">
+        <label for="place">A place</label>
+        <input id="place" name="place" value="{{ place }}" placeholder="Jakarta">
+        <button>Find art</button>
+      </form>
+      {% if center %}
+        <!-- An empty box: map.js fills it with a map centered on the searched place -->
+        <div id="map" data-lat="{{ center[0] }}" data-lon="{{ center[1] }}"></div>
+      {% endif %}
+    </aside>
+
+    <section>
+      {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+      {% if not city and not error %}
+        <p class="empty">Type a city or a country, like Jakarta, Venezia or Peru.</p>
+      {% endif %}
+
+      {% macro artwork_list(artworks) %}
+        <!-- referrerpolicy="no-referrer" on each image: artic.edu blocks images requested from localhost pages.
+             Only on the images: OpenStreetMap's map tiles need the referrer. -->
+        <ol>
+        {% for art in artworks %}
+          <li{% if art.lat is not none %} data-lat="{{ art.lat }}" data-lon="{{ art.lon }}"{% endif %}>
+            {% if art.image %}<a href="{{ art.link }}"><img referrerpolicy="no-referrer" src="{{ art.image }}" alt="{{ art.title }}" width="200"></a>{% endif %}
+            <h3><a href="{{ art.link }}">{{ art.title }}</a></h3>
+            <p>{{ art.artist }}{% if art.date %}, {{ art.date }}{% endif %}</p>
+            <p>Made in {{ art.made_in }}.
+              {% if art.distance_km is not none %}{{ art.distance_km }} km away.{% endif %}
+              {% if art.lat is not none %}<a href="https://www.openstreetmap.org/?mlat={{ art.lat }}&amp;mlon={{ art.lon }}#map=6/{{ art.lat }}/{{ art.lon }}">See on map</a>{% endif %}
+            </p>
+            <form action="/save" method="post">
+              {% for key in ["title", "artist", "made_in", "date", "image", "link", "lat", "lon"] %}
+                <input type="hidden" name="{{ key }}" value="{{ art[key] if art[key] is not none else '' }}">
+              {% endfor %}
+              <button class="small">Save to my lesson</button>
+            </form>
+          </li>
+        {% endfor %}
+        </ol>
+      {% endmacro %}
+
+      {% if city %}
+        <h2>{{ place }}: {{ city[0] }} artworks</h2>
+        {% if city[1] %}{{ artwork_list(city[1]) }}{% else %}<p class="empty">No artworks connected to {{ place }}.</p>{% endif %}
+      {% endif %}
+
+      {% if wider %}
+        <h2>More from {{ country }}: {{ wider[0] }} artworks</h2>
+        {% if wider[1] %}{{ artwork_list(wider[1]) }}{% else %}<p class="empty">Nothing more from {{ country }}.</p>{% endif %}
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <p>Artworks and images: Art Institute of Chicago. Places: OpenStreetMap (Nominatim).</p>
+  </footer>
+  {% if center %}<script src="{{ url_for('static', filename='map.js') }}"></script>{% endif %}
+</body>
+</html>
